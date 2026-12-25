@@ -1,0 +1,142 @@
+{
+  "app_name": "RideShield",
+  "personality": "6 Glass / Luxe DARK fused with 7 Dark-First Utility structure",
+  "personality_one_liner": "A cinematic, premium command center merging high-contrast telemetry with deep glassmorphic layers.",
+  "color": {
+    "surface": "#0C0C0F",
+    "onSurface": "#FFFFFF",
+    "surfaceSecondary": "#1A1A21",
+    "onSurfaceSecondary": "#E0E0E4",
+    "surfaceTertiary": "#272730",
+    "onSurfaceTertiary": "#A1A1AA",
+    "surfaceInverse": "#FFFFFF",
+    "onSurfaceInverse": "#0C0C0F",
+    "brand": "#E63946",
+    "brandPrimary": "#E63946",
+    "onBrandPrimary": "#FFFFFF",
+    "brandSecondary": "#F4A261",
+    "onBrandSecondary": "#0C0C0F",
+    "brandTertiary": "rgba(230, 57, 70, 0.12)",
+    "onBrandTertiary": "#FFB3B8",
+    "success": "#2A9D8F",
+    "onSuccess": "#FFFFFF",
+    "warning": "#E9C46A",
+    "onWarning": "#0C0C0F",
+    "error": "#E63946",
+    "onError": "#FFFFFF",
+    "info": "#457B9D",
+    "onInfo": "#FFFFFF",
+    "border": "#272730",
+    "borderStrong": "#3F3F4A",
+    "divider": "#1F1F26"
+  },
+  "typography": {
+    "displayFontFamily": "Outfit",
+    "textFontFamily": "Geist",
+    "scale": { "sm": 12, "base": 14, "lg": 16, "xl": 20, "2xl": 24 }
+  },
+  "spacing": { 
+    "rule": "Generous margins (16-24pt) around the screen edge. Internal card padding must be strictly maintained to ensure glassmorphic panels don't feel cramped.", 
+    "xs": 4, 
+    "sm": 8, 
+    "md": 12, 
+    "lg": 16, 
+    "xl": 24, 
+    "2xl": 32, 
+    "3xl": 48 
+  },
+  "radius_tokens": { "sm": 6, "md": 12, "lg": 20, "pill": 999 },
+  "shadow_tier": "0",
+  "navigation": "bottom_tabs",
+  "icon_set": "Phosphor",
+  "glassmorphism": {
+    "enabled": true,
+    "do's": [
+      "Use heavy blur over complex backgrounds (like maps or motorcycle hero images)", 
+      "Maintain a single consistent light direction with subtle rim lights", 
+      "Use plain dark backgrounds for secondary cards, reserving glass for high-priority panels"
+    ],
+    "dont's": [
+      "Do not blur body text regions or form fields", 
+      "Do not stack more than 2 blurred surfaces"
+    ]
+  },
+  "platform_libraries": {
+    "glass": {
+      "ios": "expo-blur",
+      "android": "expo-blur",
+      "low_end_android_fallback": "solid surfaceSecondary"
+    },
+    "image": "expo-image",
+    "blur": "expo-blur",
+    "bottom_sheet": "@gorhom/bottom-sheet",
+    "animation": "react-native-reanimated",
+    "gesture": "react-native-gesture-handler",
+    "maps": "react-native-maps"
+  },
+  "haptics": {
+    "events": {
+      "tab_press": "light",
+      "button_press": "medium",
+      "toggle_switch": "light",
+      "pull_to_refresh": "heavy",
+      "alert_trigger": "error"
+    }
+  },
+  "screens": [
+    {
+      "name": "Dashboard",
+      "purpose": "A high-level command center showing bike status, AI coach insights, and risk index.",
+      "states": { "loading": "Skeleton grids", "empty": "N/A", "error": "Show localized 'Telemetry disconnected' warning" },
+      "layout": "Grid-based modular cards over a cinematic dark motorcycle background. Use Nothing OS-style widget layout. Top: Device/Bike Status (battery, signal). Middle: Big metric card for 'Risk Index' and 'Weekly Score'. Bottom: Quick access to recent incidents and Weekly AI Coach summary. Use glassmorphic panels with background blur."
+    },
+    {
+      "name": "Live Ride",
+      "purpose": "Real-time telemetry and map tracking for active rides.",
+      "states": { "loading": "Map skeleton", "empty": "N/A", "error": "Map unavailable fallback" },
+      "layout": "Full-screen dark mode Google Map. Overlay a bottom floating glass panel displaying huge high-contrast speed, RPM, lean angle, and G-force. Include a floating 'End Ride' button. Handlebar-friendly large touch targets."
+    },
+    {
+      "name": "Ride History",
+      "purpose": "List of past rides with aggregated metrics.",
+      "states": { "loading": "List skeleton", "empty": "Illustration: 'No rides recorded yet'", "error": "Failed to load rides" },
+      "layout": "Standard vertical list. Each row is a solid dark card (surfaceSecondary) showing duration, distance, and top speed. High-risk rides have an subtle amber/red tinted border. Expandable to see a mini-map."
+    },
+    {
+      "name": "Incident Report",
+      "purpose": "A detailed post-crash diagnostic and timeline.",
+      "states": { "loading": "Skeleton", "empty": "N/A", "error": "Failed to load incident" },
+      "layout": "High-contrast, utility-first layout. Top: Map snippet of incident location. Below: Severity badge, Peak G-Force, Impact Energy, and Roll Angle in a 2x2 grid. Followed by a vertical timeline of automated actions (SMS sent, Emergency called). Persistent 'Medical Profile' quick-access FAB or sticky bottom bar."
+    },
+    {
+      "name": "Device Settings & Profile",
+      "purpose": "CRUD for geofencing, emergency contacts, and medical profile.",
+      "states": { "loading": "Skeleton", "empty": "N/A", "error": "N/A" },
+      "layout": "Grouped list layout (surfaceSecondary panels). Simple forms for Emergency Contacts and Medical Profile. Geofencing opens a modal with a map view to draw boundaries."
+    }
+  ],
+  "images": {
+    "dashboard_hero_bg": {
+      "url": "https://images.unsplash.com/photo-1473147437169-91ac8cebc017?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjY2NzV8MHwxfHNlYXJjaHwzfHxzbGVlayUyMG1vZGVybiUyMG1vdG9yY3ljbGUlMjBkYXJrfGVufDB8fHx8MTc4Mzc3NjYxMXww&ixlib=rb-4.1.0&q=85",
+      "alt": "Sleek modern black motorcycle on dark background"
+    },
+    "ai_coach_avatar": {
+      "url": "https://images.unsplash.com/photo-1727308548369-547fd1bc2dbc?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NDh8MHwxfHNlYXJjaHwxfHxtb3RvcmN5Y2xlJTIwaGVsbWV0JTIwbG9nbyUyMHRyYW5zcGFyZW50JTIwcG5nfGVufDB8fHx8MTc4Mzc3NjYyNXww&ixlib=rb-4.1.0&q=85",
+      "alt": "Rider in black and red helmet"
+    },
+    "incident_gradient_bg": {
+      "url": "https://images.unsplash.com/photo-1614851099511-773084f6911d?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2ODh8MHwxfHNlYXJjaHwxfHxkYXJrJTIwcmVkJTIwZ3JhZGllbnQlMjBibHVyJTIwYmFja2dyb3VuZHxlbnwwfHx8fDE3ODM3NzY2MjV8MA&ixlib=rb-4.1.0&q=85",
+      "alt": "Dark gradient background for incident alerts"
+    }
+  },
+  "instructions_to_main_agent": [
+    "Strictly follow the color palette. No indigo, violet, or pure black. Use the provided #0C0C0F (Very dark slate) for the main background and #E63946 (Crimson) for primary alerts/brand elements.",
+    "Implement the Tesla/Nothing OS glassmorphism style on the Dashboard. Use a dark background image (dashboard_hero_bg) filling the top half, with `expo-blur` panels layered on top holding the metrics.",
+    "For the Live Ride screen, use `react-native-maps` styled in dark mode (custom JSON map style). Overlay the telemetry data on a large bottom glass sheet using huge, high-contrast typography (displayFontFamily).",
+    "Never blur form fields or body text. Glassmorphism is ONLY for elevated surfaces like sticky headers, bottom sheets, tab bars, and the main dashboard cards over the hero image.",
+    "Ensure 'Incident Report' clearly highlights critical data (Peak G-Force, Impact Energy) using a 2x2 grid layout. Do not use charts/graphs here per the problem statement, just large numeric values.",
+    "Ensure every screen has loading, empty, and error states. Use full-screen flex layouts for these.",
+    "Apply `react-native-reanimated` for smooth transitions between screens and when expanding metrics. The app must feel extremely polished and cinematic.",
+    "Use Phosphor icons consistently. All icons should be either fully Outlined or fully Filled to maintain visual consistency."
+  ]
+}
